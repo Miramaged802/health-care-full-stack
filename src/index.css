@@ -1,0 +1,368 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root element scrollbar enforcement */
+#root {
+  min-height: 100vh;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+/* Global scrollbar styles - applied to all elements */
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f8fafc;
+}
+
+/* Custom scrollbar styles for light mode - Global application */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+#root::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+#root::-webkit-scrollbar-track,
+*::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 8px;
+  margin: 2px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+#root::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  border-radius: 8px;
+  border: 2px solid #f8fafc;
+  transition: all 0.3s ease;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+#root::-webkit-scrollbar-thumb:hover,
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+  transform: scale(1.05);
+}
+
+html::-webkit-scrollbar-thumb:active,
+body::-webkit-scrollbar-thumb:active,
+#root::-webkit-scrollbar-thumb:active,
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%);
+}
+
+html::-webkit-scrollbar-corner,
+body::-webkit-scrollbar-corner,
+#root::-webkit-scrollbar-corner,
+*::-webkit-scrollbar-corner {
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+/* Custom scrollbar styles for dark mode - Global application */
+.dark html::-webkit-scrollbar,
+.dark body::-webkit-scrollbar,
+.dark #root::-webkit-scrollbar,
+.dark *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dark html::-webkit-scrollbar-track,
+.dark body::-webkit-scrollbar-track,
+.dark #root::-webkit-scrollbar-track,
+.dark *::-webkit-scrollbar-track {
+  background: #0f172a;
+  border-radius: 8px;
+  margin: 2px;
+}
+
+.dark html::-webkit-scrollbar-thumb,
+.dark body::-webkit-scrollbar-thumb,
+.dark #root::-webkit-scrollbar-thumb,
+.dark *::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+  border-radius: 8px;
+  border: 2px solid #0f172a;
+  transition: all 0.3s ease;
+}
+
+.dark html::-webkit-scrollbar-thumb:hover,
+.dark body::-webkit-scrollbar-thumb:hover,
+.dark #root::-webkit-scrollbar-thumb:hover,
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+  transform: scale(1.05);
+}
+
+.dark html::-webkit-scrollbar-thumb:active,
+.dark body::-webkit-scrollbar-thumb:active,
+.dark #root::-webkit-scrollbar-thumb:active,
+.dark *::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+}
+
+.dark html::-webkit-scrollbar-corner,
+.dark body::-webkit-scrollbar-corner,
+.dark #root::-webkit-scrollbar-corner,
+.dark *::-webkit-scrollbar-corner {
+  background: #0f172a;
+  border-radius: 8px;
+}
+
+/* Firefox scrollbar styles for dark mode */
+.dark html,
+.dark body {
+  scrollbar-color: #475569 #0f172a;
+}
+
+/* Smooth scrolling for better UX */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for specific elements */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+  transform: scale(1.1);
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+}
+
+:root {
+  --color-primary: #1976d2;
+  --color-primary-light: #64b5f6;
+  --color-primary-dark: #0d47a1;
+  --color-secondary: #4caf50;
+  --color-secondary-light: #81c784;
+  --color-secondary-dark: #2e7d32;
+  --color-accent: #ff5722;
+  --color-accent-light: #ff8a65;
+  --color-accent-dark: #d84315;
+}
+
+/* Dark mode colors */
+.dark {
+  --color-primary: #42a5f5;
+  --color-primary-light: #90caf9;
+  --color-primary-dark: #1976d2;
+  --color-secondary: #66bb6a;
+  --color-secondary-light: #a5d6a7;
+  --color-secondary-dark: #43a047;
+  --color-accent: #ff7043;
+  --color-accent-light: #ffab91;
+  --color-accent-dark: #e64a19;
+}
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+/* Optimized transitions - only animate necessary properties */
+body,
+button,
+a,
+input,
+select,
+textarea {
+  transition: color 200ms ease, background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer base {
+  body {
+    @apply text-gray-900 dark:text-white;
+    font-display: swap; /* Optimize font loading */
+  }
+
+  /* Critical CSS - only essential styles */
+  .text-primary {
+    color: var(--color-primary);
+  }
+
+  .bg-primary {
+    background-color: var(--color-primary);
+  }
+
+  .border-primary {
+    border-color: var(--color-primary);
+  }
+
+  /* Focus rings for accessibility */
+  .focus\:ring-primary:focus {
+    --tw-ring-color: var(--color-primary);
+  }
+
+  .focus\:border-primary:focus {
+    border-color: var(--color-primary);
+  }
+
+  /* Optimized loading animations */
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Optimized fade animation */
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Performance optimized hover states */
+  .hover\:bg-primary-dark:hover {
+    background-color: var(--color-primary-dark);
+  }
+
+  .hover\:text-primary-dark:hover {
+    color: var(--color-primary-dark);
+  }
+}
+
+/* Optimize images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Optimize form elements */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* Optimize scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Additional scrollbar utility classes */
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-auto {
+  scrollbar-width: auto;
+}
+
+.scrollbar-auto::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/* Smooth scrollbar animations */
+
+.dashboard-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for dashboard content */
+.dashboard-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.dashboard-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.dashboard-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.dashboard-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+}
+
+.dark .dashboard-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #334155 0%, #475569 100%);
+}
+
+.dark .dashboard-scroll::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+}
+
+/* Optimize for mobile */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
